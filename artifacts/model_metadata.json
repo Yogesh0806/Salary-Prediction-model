@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "algorithm": "CatBoostClassifier",
+  "trained_at_utc": "2026-12-21T13:16:37+00:00",
+  "training_seconds": 94.5,
+  "versions": {
+    "catboost": "1.2.10",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4"
+  },
+  "dataset": {
+    "file": "adult 3.csv",
+    "sha256": "b543b277e9d29ebafcba5ee2c2791c4f341d850255a751cbbd5f8631709ddb7e",
+    "raw_rows": 48842,
+    "rows_after_cleaning": 48790,
+    "duplicates_removed": 52,
+    "unknown_counts": {
+      "workclass": 2799,
+      "education": 0,
+      "marital-status": 0,
+      "occupation": 2809
+    },
+    "range_violations": {
+      "age": 0,
+      "capital-gain": 0,
+      "capital-loss": 0,
+      "hours-per-week": 0
+    },
+    "class_distribution": {
+      "<=50K": 37109,
+      ">50K": 11681
+    }
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "n_train": 39032,
+    "n_test": 9758
+  },
+  "features": [
+    "age",
+    "workclass",
+    "education",
+    "marital-status",
+    "occupation",
+    "capital-gain",
+    "capital-loss",
+    "hours-per-week"
+  ],
+  "feature_types": {
+    "age": "numeric",
+    "workclass": "categorical",
+    "education": "categorical",
+    "marital-status": "categorical",
+    "occupation": "categorical",
+    "capital-gain": "numeric",
+    "capital-loss": "numeric",
+    "hours-per-week": "numeric"
+  },
+  "cat_features": [
+    "workclass",
+    "education",
+    "marital-status",
+    "occupation"
+  ],
+  "excluded_features": {
+    "race": "Sensitive attribute",
+    "gender": "Sensitive attribute",
+    "native-country": "Potential proxy for ethnicity / national origin; 2% missing; ~90% one value",
+    "relationship": "Husband/Wife values are a direct proxy for gender and overlap with marital-status",
+    "fnlwgt": "Census sampling weight, not a property of the person",
+    "educational-num": "Redundant: a 1-to-1 numeric code of `education`"
+  },
+  "preprocessing": {
+    "num_medians": {
+      "age": 37.0,
+      "capital-gain": 0.0,
+      "capital-loss": 0.0,
+      "hours-per-week": 40.0
+    },
+    "cat_levels": {
+      "workclass": [
+        "Federal-gov",
+        "Local-gov",
+        "Never-worked",
+        "Private",
+        "Self-emp-inc",
+        "Self-emp-not-inc",
+        "State-gov",
+        "Unknown",
+        "Without-pay"
+      ],
+      "education": [
+        "10th",
+        "11th",
+        "12th",
+        "1st-4th",
+        "5th-6th",
+        "7th-8th",
+        "9th",
+        "Assoc-acdm",
+        "Assoc-voc",
+        "Bachelors",
+        "Doctorate",
+        "HS-grad",
+        "Masters",
+        "Preschool",
+        "Prof-school",
+        "Some-college"
+      ],
+      "marital-status": [
+        "Divorced",
+        "Married-AF-spouse",
+        "Married-civ-spouse",
+        "Married-spouse-absent",
+        "Never-married",
+        "Separated",
+        "Widowed"
+      ],
+      "occupation": [
+        "Adm-clerical",
+        "Armed-Forces",
+        "Craft-repair",
+        "Exec-managerial",
+        "Farming-fishing",
+        "Handlers-cleaners",
+        "Machine-op-inspct",
+        "Other-service",
+        "Priv-house-serv",
+        "Prof-specialty",
+        "Protective-serv",
+        "Sales",
+        "Tech-support",
+        "Transport-moving",
+        "Unknown"
+      ]
+    },
+    "cat_modes": {
+      "workclass": "Private",
+      "education": "HS-grad",
+      "marital-status": "Married-civ-spouse",
+      "occupation": "Prof-specialty"
+    }
+  },
+  "numeric_ranges": {
+    "age": [
+      17,
+      90
+    ],
+    "capital-gain": [
+      0,
+      99999
+    ],
+    "capital-loss": [
+      0,
+      4356
+    ],
+    "hours-per-week": [
+      1,
+      99
+    ]
+  },
+  "education_order": [
+    "Preschool",
+    "1st-4th",
+    "5th-6th",
+    "7th-8th",
+    "9th",
+    "10th",
+    "11th",
+    "12th",
+    "HS-grad",
+    "Some-college",
+    "Assoc-voc",
+    "Assoc-acdm",
+    "Bachelors",
+    "Masters",
+    "Prof-school",
+    "Doctorate"
+  ],
+  "target": {
+    "name": "income",
+    "class_mapping": {
+      "<=50K": 0,
+      ">50K": 1
+    },
+    "positive_class": ">50K"
+  },
+  "decision_threshold": 0.5,
+  "training_config": {
+    "iterations": 500,
+    "learning_rate": 0.08,
+    "depth": 6,
+    "l2_leaf_reg": 3.0,
+    "loss_function": "Logloss",
+    "eval_metric": "AUC",
+    "random_seed": 42,
+    "verbose": false,
+    "allow_writing_files": false,
+    "cv_folds": 5,
+    "class_weights": "none (probabilities left uncalibrated-by-weighting)"
+  },
+  "outlier_inspection": {
+    "age": {
+      "min": 17.0,
+      "median": 37.0,
+      "max": 90.0,
+      "iqr_outliers": 170,
+      "pct": 0.44
+    },
+    "capital-gain": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 99999.0,
+      "iqr_outliers": 3210,
+      "pct": 8.22
+    },
+    "capital-loss": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 4356.0,
+      "iqr_outliers": 1856,
+      "pct": 4.76
+    },
+    "hours-per-week": {
+      "min": 1.0,
+      "median": 40.0,
+      "max": 99.0,
+      "iqr_outliers": 10821,
+      "pct": 27.72
+    }
+  },
+  "cv_results": {
+    "folds": [
+      {
+        "accuracy": 0.8744716280261304,
+        "precision": 0.7840255591054313,
+        "recall": 0.6565008025682183,
+        "f1": 0.714618520675597,
+        "balanced_accuracy": 0.7997896400850522,
+        "roc_auc": 0.9299651328395921,
+        "pr_auc": 0.8348579418416292
+      },
+      {
+        "accuracy": 0.8747278083770975,
+        "precision": 0.793285055957867,
+        "recall": 0.6447298020331729,
+        "f1": 0.7113341204250295,
+        "balanced_accuracy": 0.7959250222695335,
+        "roc_auc": 0.9266802527490687,
+        "pr_auc": 0.8273329677953897
+      },
+      {
+        "accuracy": 0.8711247758134768,
+        "precision": 0.7743165924984107,
+        "recall": 0.651685393258427,
+        "f1": 0.7077280650784428,
+        "balanced_accuracy": 0.795945442123571,
+        "roc_auc": 0.9284703133571306,
+        "pr_auc": 0.8281646809561434
+      },
+      {
+        "accuracy": 0.8695874967973354,
+        "precision": 0.786918408631153,
+        "recall": 0.6243980738362761,
+        "f1": 0.6963007159904535,
+        "balanced_accuracy": 0.7855862695271998,
+        "roc_auc": 0.9293889567946945,
+        "pr_auc": 0.8284972679576748
+      },
+      {
+        "accuracy": 0.8756085062772226,
+        "precision": 0.788560411311054,
+        "recall": 0.6565008025682183,
+        "f1": 0.7164963503649635,
+        "balanced_accuracy": 0.8005428048549361,
+        "roc_auc": 0.9298462282718319,
+        "pr_auc": 0.8338026481782205
+      }
+    ],
+    "summary": {
+      "accuracy": {
+        "mean": 0.8731040430582526,
+        "std": 0.0023264924200020933
+      },
+      "precision": {
+        "mean": 0.7854212055007832,
+        "std": 0.006311840193438435
+      },
+      "recall": {
+        "mean": 0.6467629748528625,
+        "std": 0.011985018726591756
+      },
+      "f1": {
+        "mean": 0.7092955545068972,
+        "std": 0.007150720690979371
+      },
+      "balanced_accuracy": {
+        "mean": 0.7955578357720585,
+        "std": 0.005338076104440324
+      },
+      "roc_auc": {
+        "mean": 0.9288701768024635,
+        "std": 0.0012146107202713461
+      },
+      "pr_auc": {
+        "mean": 0.8305311013458114,
+        "std": 0.003142898320676752
+      }
+    }
+  },
+  "test": {
+    "metrics": {
+      "accuracy": 0.8698503791760607,
+      "precision": 0.7741769547325102,
+      "recall": 0.644263698630137,
+      "f1": 0.7032710280373832,
+      "balanced_accuracy": 0.7925576105654053,
+      "roc_auc": 0.9246858538849698,
+      "pr_auc": 0.8185099786938818
+    },
+    "confusion_matrix": [
+      [
+        6983,
+        439
+      ],
+      [
+        831,
+        1505
+      ]
+    ],
+    "per_class": {
+      "<=50K": {
+        "precision": 0.8936524187356027,
+        "recall": 0.9408515225006737,
+        "f1": 0.9166447886584406,
+        "support": 7422
+      },
+      ">50K": {
+        "precision": 0.7741769547325102,
+        "recall": 0.644263698630137,
+        "f1": 0.7032710280373832,
+        "support": 2336
+      }
+    },
+    "majority_baseline_accuracy": 0.760606681697069,
+    "positive_rate_test": 0.23939331830293092
+  },
+  "feature_importance": [
+    {
+      "feature": "marital-status",
+      "importance": 26.740844567981373
+    },
+    {
+      "feature": "capital-gain",
+      "importance": 25.29344973077465
+    },
+    {
+      "feature": "age",
+      "importance": 11.51724274610374
+    },
+    {
+      "feature": "capital-loss",
+      "importance": 9.94641501117332
+    },
+    {
+      "feature": "education",
+      "importance": 8.841312959408873
+    },
+    {
+      "feature": "hours-per-week",
+      "importance": 7.817465370443208
+    },
+    {
+      "feature": "occupation",
+      "importance": 7.041120912455895
+    },
+    {
+      "feature": "workclass",
+      "importance": 2.802148701658961
+    }
+  ]
+}
