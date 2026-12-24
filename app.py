@@ -1,17 +1,3 @@
-"""
-Income Prediction System
-========================
-End-to-end ML application: CatBoostClassifier on the UCI Adult Census dataset
-(binary classification: <=50K vs >50K), served through a 3-page Streamlit app.
-
-Run:        streamlit run app.py
-Train only: python app.py --train
-
-The model is trained once, saved to ./artifacts and reloaded on every restart.
-It is never retrained on a Streamlit interaction (only on first run if the
-artifacts are missing/invalid, or when the user explicitly clicks "Retrain").
-"""
-
 from __future__ import annotations
 
 import hashlib
