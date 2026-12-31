@@ -1,5 +1,17 @@
 # Income Prediction System
 
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![CatBoost](https://img.shields.io/badge/CatBoost-FFCC00?style=for-the-badge&logoColor=black)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Joblib](https://img.shields.io/badge/Joblib-3776AB?style=for-the-badge&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+
+
 An end-to-end machine learning application that classifies whether an individual's annual income is **<=50K** or **>50K** from demographic, educational and employment attributes (UCI Adult Census data). It is a supervised binary classification project built with a single algorithm, **CatBoostClassifier**, and served through a 3-page Streamlit app.
 
 > The dataset contains income *categories*, not salaries, so the app never outputs a numeric salary.
